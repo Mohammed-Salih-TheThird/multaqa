@@ -1,7 +1,7 @@
 ---
+import "../styles/global.css";
 import Counter from "../components/common/Counter";
 
-// Frontmatter: runs at build time, not in the browser.
 const appName = "Multaqa";
 const tagline = "Discover Libya through its history and culture";
 const city = "Tripoli";
@@ -13,12 +13,13 @@ const city = "Tripoli";
     <meta name="viewport" content="width=device-width" />
     <title>{appName}</title>
   </head>
-  <body>
-    <h1>{appName}</h1>
-    <p>{tagline}</p>
-    <p>First city: {city}</p>
+  <body class="min-h-screen bg-stone-100 p-8 text-stone-900">
+    <h1 class="text-4xl font-bold">{appName}</h1>
+    <p class="mt-2 text-lg">{tagline}</p>
+    <p class="mt-1 text-sm text-stone-600">First city: {city}</p>
 
-    <!-- Our first island -->
-    <Counter/>
+    <div class="mt-6">
+      <Counter client:load />
+    </div>
   </body>
 </html>
