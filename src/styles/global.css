@@ -1,1 +1,43 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
 @import "tailwindcss";
+
+/* 1. Colors that change between light and dark mode */
+:root {
+  --paper: #ede3cb; /* Parchment: page and map background */
+  --surface: #f5eedd; /* cards and sheets (estimated from the screenshots) */
+  --ink: #2f2b24; /* main text color */
+  --muted: #6e6657; /* secondary text (estimated) */
+}
+
+.dark {
+  --paper: #2a2924; /* Map */
+  --surface: #1b1a17; /* Surface */
+  --ink: #f2ebd7; /* Text */
+  --muted: #a89f8a; /* estimated */
+}
+
+/* 2. Tell Tailwind about these variables, so classes like bg-paper work */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+}
+
+/* 3. Colors and fonts that stay the same in both modes */
+@theme {
+  --color-rose: #c8948a; /* Dusty Rose */
+  --color-brass: #a68b5b; /* Aged Brass */
+  --color-cream: #f2ebd7; /* light text on colored backgrounds */
+
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+/* 4. Default look of the whole page */
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+}

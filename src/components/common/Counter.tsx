@@ -6,8 +6,7 @@ export default function Counter() {
 
   return (
     <button
-          className="rounded-full bg-rose-300 px-5 py-2 font-medium hover:bg-rose-400"
-          onClick={() => setCount(count + 1)} >
+      className="rounded-full bg-rose px-5 py-2 font-medium text-cream hover:bg-rose/80"          onClick={() => setCount(count + 1)} >
       Clicked {count} times
     </button>
   );

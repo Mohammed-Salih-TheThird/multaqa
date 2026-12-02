@@ -1,22 +1,29 @@
 ---
 import "../styles/global.css";
+import Chip from "../components/common/Chip.astro";
 import Counter from "../components/common/Counter";
-
-const appName = "Multaqa";
-const tagline = "Discover Libya through its history and culture";
-const city = "Tripoli";
 ---
 
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{appName}</title>
+    <title>Multaqa</title>
   </head>
-  <body class="min-h-screen bg-stone-100 p-8 text-stone-900">
-    <h1 class="text-4xl font-bold">{appName}</h1>
-    <p class="mt-2 text-lg">{tagline}</p>
-    <p class="mt-1 text-sm text-stone-600">First city: {city}</p>
+  <body class="min-h-screen p-8">
+    <h1 class="font-display text-5xl">Multaqa</h1>
+    <p class="mt-2 text-lg">Discover Libya through its history and culture</p>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <Chip label="Old City" />
+      <Chip label="Culture" active />
+      <Chip label="Markets" />
+    </div>
+
+    <div class="mt-6 rounded-2xl bg-surface p-6">
+      <h2 class="font-display text-2xl">Old City</h2>
+      <p class="mt-1 text-muted">Six moving postcards</p>
+    </div>
 
     <div class="mt-6">
       <Counter client:load />
