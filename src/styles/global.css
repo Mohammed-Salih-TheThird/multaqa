@@ -4,17 +4,44 @@
 
 /* 1. Colors that change between light and dark mode */
 :root {
-  --paper: #ede3cb; /* Parchment: page and map background */
-  --surface: #f5eedd; /* cards and sheets (estimated from the screenshots) */
-  --ink: #2f2b24; /* main text color */
-  --muted: #6e6657; /* secondary text (estimated) */
+  /* ---- Multaqa tokens: LIGHT (parchment) · from Handbook 1.6.2 ---- */
+  --canvas: #E8DFC9;
+  --surface: #F5F0E4;
+  --surface-raised: #FBF7EE;
+  --surface-pressed: #E6DDCC;
+  --text-primary: #342F28;
+  --text-secondary: #6F675B;
+  --text-muted: #8B8171;
+  --border: #C9BEA8;
+  --rose: #A96C7D;
+  --rose-hover: #92586A;
+  --rose-pressed: #7F4B5B;
+  --brass: #8A7044;
+  --focus: #8E5265;
+  --scrim: rgba(28, 24, 20, 0.34);
+
+  /* Old Step 5 names kept as aliases so nothing breaks */
+  --paper: var(--canvas);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
 }
 
 .dark {
-  --paper: #2a2924; /* Map */
-  --surface: #1b1a17; /* Surface */
-  --ink: #f2ebd7; /* Text */
-  --muted: #a89f8a; /* estimated */
+    /* ---- Multaqa tokens: DARK (warm charcoal) · from Handbook 1.6.2 ---- */
+  --canvas: #171512;
+  --surface: #211E1A;
+  --surface-raised: #2B2722;
+  --surface-pressed: #38312E;
+  --text-primary: #F1E8DA;
+  --text-secondary: #C0B5A3;
+  --text-muted: #918675;
+  --border: #494239;
+  --rose: #D88FA6;
+  --rose-hover: #E7A7B9;
+  --rose-pressed: #B96F88;
+  --brass: #C6A66B;
+  --focus: #F2C5D1;
+  --scrim: rgba(0, 0, 0, 0.58);
 }
 
 /* 2. Tell Tailwind about these variables, so classes like bg-paper work */
@@ -23,6 +50,16 @@
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-canvas: var(--canvas);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-pressed: var(--surface-pressed);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-rose-hover: var(--rose-hover);
+  --color-rose-pressed: var(--rose-pressed);
+  --color-focus: var(--focus);
 }
 
 /* 3. Colors and fonts that stay the same in both modes */
@@ -33,6 +70,7 @@
 
   --font-display: "Playfair Display Variable", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
+
 }
 
 /* 4. Default look of the whole page */
