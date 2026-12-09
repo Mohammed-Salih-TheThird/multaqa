@@ -60,12 +60,13 @@
   --color-rose-hover: var(--rose-hover);
   --color-rose-pressed: var(--rose-pressed);
   --color-focus: var(--focus);
+  --color-rose: var(--rose);
+  --color-brass: var(--brass);
+  --color-scrim: var(--scrim);
 }
 
 /* 3. Colors and fonts that stay the same in both modes */
 @theme {
-  --color-rose: #c8948a; /* Dusty Rose */
-  --color-brass: #a68b5b; /* Aged Brass */
   --color-cream: #f2ebd7; /* light text on colored backgrounds */
 
   --font-display: "Playfair Display Variable", Georgia, serif;
