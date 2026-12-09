@@ -1,0 +1,14 @@
+---
+// src/pages/about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslator } from '../i18n/ui';
+
+const t = getTranslator();
+---
+
+<BaseLayout title={t('about.title')}>
+  <div class="mx-auto w-full max-w-3xl px-4 py-10">
+    <h1 class="font-display text-3xl text-text-primary">{t('about.title')}</h1>
+    <p class="mt-4 text-text-secondary">{t('about.intro')}</p>
+  </div>
+</BaseLayout>

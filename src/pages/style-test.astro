@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+import Chip from "../components/common/Chip.astro";
+import Counter from "../components/common/Counter";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Multaqa</title>
+  </head>
+  <body class="min-h-screen p-8">
+    <h1 class="font-display text-5xl">Multaqa</h1>
+    <p class="mt-2 text-lg">Discover Libya through its history and culture</p>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <Chip label="Old City" />
+      <Chip label="Culture" />
+      <Chip label="Markets" active />
+      <Chip label="Architecture" />
+    </div>
+
+    <div class="mt-6 rounded-2xl bg-surface p-6">
+      <h2 class="font-display text-2xl">Old City</h2>
+      <p class="mt-1 text-muted">Six moving postcards</p>
+    </div>
+
+    <div class="mt-6">
+      <Counter client:load />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+---
+// src/components/layout/Header.astro
+import { defaultLang, getTranslator, type Lang, type TranslationKey } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = getTranslator(lang);
+
+const links: { href: string; key: TranslationKey }[] = [     // Routing ??  
+  { href: '/', key: 'nav.map' },
+  { href: '/archive', key: 'nav.archive' },
+  { href: '/about', key: 'nav.about' },
+];
+
+// "/archive/" and "/archive" should both count as the Archive page.
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="border-b border-border bg-surface">
+  <!-- The free space at the end of this row is reserved for the search icon and profile later. -->
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2">
+    <a
+      href="/"
+      class="flex items-center gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      <span
+        class="font-display text-lg tracking-[0.2em] text-text-primary uppercase sm:text-xl sm:tracking-[0.25em] rtl:tracking-normal"
+      >
+        {t('site.name')}
+      </span>
+      <span class="hidden border-s border-border ps-4 text-xs text-text-secondary lg:block">
+        {t('site.tagline')}
+      </span>
+    </a>
+
+    <nav aria-label={t('nav.label')}>
+      <ul class="flex items-center gap-1">
+        {
+          links.map(({ href, key }) => {
+            const active = href === currentPath;
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'inline-flex min-h-11 items-center border-b-2 px-2 text-sm font-medium transition-colors sm:px-3',
+                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                    active
+                      ? 'border-rose text-text-primary'
+                      : 'border-transparent text-text-secondary hover:text-text-primary',
+                  ]}
+                >
+                  {t(key)}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
