@@ -26,7 +26,8 @@
   --muted: var(--text-secondary);
 }
 
-.dark {
+[data-theme="dark"] {
+    color-scheme: dark;
     /* ---- Multaqa tokens: DARK (warm charcoal) · from Handbook 1.6.2 ---- */
   --canvas: #171512;
   --surface: #211E1A;
