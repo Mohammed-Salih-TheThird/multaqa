@@ -11,8 +11,7 @@ const { label, active = false } = Astro.props;
 <span
   class:list={[
     "inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium",
-    active ? "border-rose bg-rose text-cream" : "border-brass/50 text-ink",
-  ]}
+active ? "border-rose bg-rose/15 text-text-primary" : "border-border bg-surface text-text-primary",  ]}
 >
   {label}
 </span>
