@@ -18,9 +18,9 @@ Primary specification: Multaqa SDLC Build Handbook v2.0 (21 December 2026)
 
 Roadmap status: Approved (26 steps, 00–25)
 
-Implementation status: Early application shell. Partly verified.
+Implementation status: Application shell and design foundations completed; Step 03 learning underway. No map implementation yet.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 Evidence words used here:
 
@@ -31,11 +31,11 @@ Evidence words used here:
 
 Current phase: Phase 1 — Core map experience (audit of existing work)
 
-Current major step: 02 — Application shell and design foundations
+Current major step: 03 — World map and Libya highlighting
 
-Current substep: Audit of the existing shell (testing only)
+Current substep: 03.1 — Understand geographical coordinates and interactive maps (learning)
 
-Next action: Run the six Step 02 tests in section 15.
+Next action: Complete Step 03.1, then begin 03.2 — Understand Leaflet and map tile providers. No implementation task has started.
 
 ## 3. Approved Technology Stack
 
@@ -52,7 +52,7 @@ Next action: Run the six Step 02 tests in section 15.
 | @astrojs/check | Approved tooling | 0.9.12 |
 | Tailwind CSS | Approved | ^4.3.5 (package.json) |
 | Inter (Fontsource) | Approved | ^5.3.0 (package.json) |
-| Playfair Display (Fontsource) | Not canonical, see D-015 | ^5.3.0 (package.json) |
+| Cormorant Garamond (Fontsource) | Approved display font | Installed; version to confirm from package.json |
 | Leaflet | Approved | Not verified |
 | Supabase / PostgreSQL | Approved | Not verified |
 | Zustand | Conditional | Not verified |
@@ -75,8 +75,8 @@ Next action: Run the six Step 02 tests in section 15.
 
 ### Phase 1 — Core map experience
 
-- [~] 02 Application shell and design foundations
-- [ ] 03 World map and Libya highlighting
+- [x] 02 Application shell and design foundations
+- [~] 03 World map and Libya highlighting (learning only; no map implementation)
 - [ ] 04 Place markers and selection
 - [ ] 05 Floating location archive
 - [ ] 06 Photograph, YouTube and story viewers
@@ -123,23 +123,27 @@ Next action: Run the six Step 02 tests in section 15.
 
 ## 5. Verified Implemented Functionality
 
-- The development server runs.
-- The Map, Archive and About pages load (screenshots).
-- The header shows the active page.
-- No red console errors were reported during that page check.
-- A production build succeeded and produced `/`, `/about`, `/archive` and `/style-test`. This was before the type-check packages were added.
+- Step 02 application shell and design foundations are complete.
+- Production build completed without errors after the Step 02 changes (reported by the student).
+- Home page loads.
+- At 360 px width, no horizontal scrolling, overlap or cut-off was observed in the reviewed screenshot.
+- Keyboard focus was visible.
+- At 200% browser zoom, the layout remained usable (reported by the student).
+- Dark theme was checked and reported working.
+- Right-to-left layout was checked and reported working.
+- Step 02 changes were committed and pushed to GitHub in commit `6537678` (`02 changes add token file and new font`).
+- After the push, `git status` showed the branch up to date with `origin/master` and a clean working tree.
 
 ## 6. Mock Functionality
 
-- The home page has a map placeholder, not a map.
+- The home page has a map placeholder, not an interactive map.
 - A search box is visible. Search behaviour has not been tested and belongs to Step 07.
 - Archive is a placeholder page.
 
 ## 7. Implemented but Unverified Changes
 
-- Type check, build, commit and push after moving `@astrojs/check` and TypeScript to development dependencies: **reported** clean.
-- React island: a commit records it, but it has not been tested in this audit.
-- Design tokens, fonts and layout: commits exist. Themes, right-to-left, keyboard, zoom and phone width are not tested.
+- No new Step 03 implementation has been applied.
+- Leaflet, tile provider and Libya GeoJSON have not been installed, selected or integrated.
 
 ## 8. Current Project Structure
 
@@ -209,23 +213,22 @@ Resolved: Git was updated, and the Node.js version meets Astro's requirement.
 | Check | Result |
 |---|---|
 | Development server | Verified |
-| Production build | Verified before the package change; reported clean after it |
+| Production build | Reported successful after Step 02 changes |
 | Type checking | Reported clean |
 | Automated tests | Not configured or not verified |
 | Fresh clone setup | Not tested |
-| Mobile layout | Not tested |
-| Keyboard and zoom | Not tested |
-| Dark theme | Not tested |
-| Arabic right-to-left | Not tested |
+| Mobile layout (360 px) | Verified from reviewed screenshot; no horizontal overflow or overlap |
+| Keyboard focus | Reported working |
+| Dark theme | Reported working |
+| Arabic right-to-left | Reported working |
 
 ## 13. Pending Decisions
 
 - Demo date.
 - D-013: Supabase publishable and secret keys, plus explicit grants (proposed).
 - D-014: protected `user_roles` table (proposed).
-- D-015: display font.
-- D-016: map tile provider.
-- D-017: navigation labels.
+- D-016: map tile provider (to evaluate in Step 03).
+- D-017: navigation labels (retain existing approved decision unless handbook review requires otherwise).
 
 ## 14. Learning Progress
 
@@ -238,23 +241,29 @@ Resolved: Git was updated, and the Node.js version meets Astro's requirement.
 - Reading and writing Git settings.
 - The `dev` script lives in `package.json`.
 
+### Concepts understood in Step 03.1
+
+- Raster map tiles are small square images that form a larger map.
+- Vector graphics can be resized without becoming pixelated.
+- Latitude measures north/south; longitude measures east/west.
+- GeoJSON coordinate order is `[longitude, latitude]`.
+- Leaflet coordinate order is `[latitude, longitude]`.
+
 ### Concepts requiring more practice
 
 - Commit (saved on this computer) versus push (uploaded).
 - A build can succeed while type errors exist.
 - Why tools go in development dependencies.
 - What `code .` opens.
+- Practise distinguishing GeoJSON coordinate order from Leaflet coordinate order.
 
 ## 15. Next Learning Task
 
-Step 02 audit (testing only, no code changes):
+Continue Step 03 learning:
 
-1. Click the counter on `/style-test`, if there is one.
-2. Phone width 360 px: no sideways scrolling or overlap.
-3. Tab key: focus is visible.
-4. Browser zoom 200%: nothing is cut off.
-5. Dark theme: `document.documentElement.dataset.theme = 'dark'`
-6. Right-to-left: `document.documentElement.dir = 'rtl'`
+1. Finish Step 03.1 — understand interactive maps, raster tiles, vector data and geographic coordinates.
+2. Begin Step 03.2 — understand Leaflet as a mapping library and distinguish it from a map tile provider.
+3. Do not install dependencies or write map code until the learning and provider-evaluation tasks call for it.
 
 ## 16. Handoff Notes
 
@@ -262,8 +271,8 @@ Step 02 audit (testing only, no code changes):
 - Do not assume that suggested code was applied.
 - Do not restart completed work.
 - Consult the approved handbook before changing architecture.
-- Group small tasks into one reply to save the free-plan quota.
-- Use simple English.
+- Teach one small, understandable learning task at a time.
+- Use simple English and ask one question at a time.
 
 ## How I want to work
-Group small tasks into one reply to save my free quota.
+Use short, beginner-friendly lessons, simple English, and one question at a time. Inspect repository files directly when possible; do not ask the student to inspect files that can be read through GitHub.
